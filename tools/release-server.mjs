@@ -126,7 +126,7 @@ function deploy(res, domain) {
 /* Surge API: PUT the domain with a gzipped tarball. No CLI, no login file.
    https://surge.sh/docs/api/deploys */
 function readIgnore() {
-  const defaults = [".git", "node_modules", "tools", ".surgeignore", "README.md", "package.json", "package-lock.json"];
+  const defaults = [".git", "node_modules", "tools", ".env", ".env.local", ".surgeignore", "README.md", "package.json", "package-lock.json"];
   let extra = [];
   try {
     extra = readFileSync(path.join(ROOT, ".surgeignore"), "utf8")
