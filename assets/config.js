@@ -22,7 +22,7 @@ window.ZEEX_CONFIG = {
   // Where the public page looks for releases.json. Leave empty to use the copy
   // deployed beside the page (simple, needs a surge deploy after each publish).
   // Set it to raw.githubusercontent.com/... to publish straight from GitHub.
-  remoteReleases: "https://raw.githubusercontent.com/ZorionTen/ZeeX-Launcher-Page/main/releases.json",
+  remoteReleases: "",
 
   // Fallback download location for a build copied into this folder by hand.
   downloadsPath: "downloads/",
