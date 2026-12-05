@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>ZeeX — Upload release</title>
+  <title>ZeeX — Publish a release</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -16,7 +16,7 @@
       <span class="monogram" aria-hidden="true">ZX</span>
       <span>
         <span class="brand-name">ZeeX</span>
-        <span class="brand-sub">Upload release</span>
+        <span class="brand-sub">Publish a release</span>
       </span>
     </a>
     <div style="display:flex;align-items:center;gap:12px">
@@ -30,42 +30,29 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2>New release</h2>
-      <span class="hint" id="health">helper: checking…</span>
+      <h2>Releases live on GitHub</h2>
+      <span class="hint">no deploy needed</span>
     </div>
     <div class="panel-body">
-
-      <div class="drop" id="drop">
-        <b>Drop ZLauncher.exe here</b>
-        <span>or click to choose · the version comes from the file name</span>
-        <input type="file" id="fileInput" accept=".exe">
-      </div>
-
-      <div class="mono" id="fileLine" style="border:0;background:none;padding:0;font-size:11.5px;color:#6f8ca3">
-        No build selected.
-      </div>
-
-      <div class="field">
-        <label for="notes">Release notes</label>
-        <textarea class="textarea" id="notes" rows="6" placeholder="One line per bullet&#10;Series X mode defaults to 1440p&#10;Fixed gamepad prompt glyphs"></textarea>
-      </div>
-
-      <div class="actions-bar">
-        <button class="btn primary compact" id="publish" type="button" disabled>Publish release</button>
-        <span class="mono" id="state" style="border:0;background:none;padding:0;color:#6f8ca3;font-size:11px"></span>
-      </div>
-
       <p class="admin-help">
-        Creates the GitHub release, uploads the build, updates <code>releases.json</code> and deploys the site.
-        The helper must be running: <code>node --env-file=.env tools/release-server.mjs</code>.
-        Chrome may ask to let this page reach the helper on this device — choose <b>Allow</b>.
+        Create a release on the public repo, attach <code>ZLauncher.exe</code>, and the site shows it
+        within ten minutes (it reads the latest release from the GitHub API, then caches).
       </p>
 
+      <ol class="admin-help" style="margin:0;padding-left:18px">
+        <li>Tag it <code>vX.Y.Z</code>.</li>
+        <li>Attach <code>ZLauncher.exe</code> — the site picks that asset first.</li>
+        <li>Paste the notes; one bullet per line reads best.</li>
+      </ol>
+
+      <div class="actions-bar">
+        <a class="btn primary compact" href="https://github.com/ZorionTen/ZeeX-Launcher/releases/new">New release</a>
+        <a class="btn outline compact" href="https://github.com/ZorionTen/ZeeX-Launcher/releases">All releases</a>
+      </div>
     </div>
   </section>
 
 </main>
 
-<script src="assets/admin.js"></script>
 </body>
 </html>
