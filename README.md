@@ -64,18 +64,39 @@ helper. It is never written into the site.
 ```sh
 node tools/release-server.mjs          # http://127.0.0.1:8787
 PORT=9000 node tools/release-server.mjs
+SURGE_TOKEN=… node tools/release-server.mjs   # deploy through the surge API
+node --env-file=.env tools/release-server.mjs # or keep the token in .env (gitignored)
 ```
 
 It binds to `127.0.0.1` only and accepts browser origins from localhost and `*.surge.sh`.
 
 | Endpoint | Method | Purpose |
 | --- | --- | --- |
-| `/api/health` | GET | `{ ok, root, surge }` |
+| `/api/health` | GET | `{ ok, root, deploy: "api" \| "cli" }` |
 | `/api/upload?owner=&repo=&release=&name=` | POST | Forwards the raw body + `Authorization: Bearer <token>` to the GitHub release asset API |
-| `/api/deploy` | POST | `{ "domain": "zeex.surge.sh" }` → runs `npx surge <folder> <domain>` |
+| `/api/deploy` | POST | `{ "domain": "zeex.surge.sh" }` → surge API when `SURGE_TOKEN` is set, otherwise `npx surge <folder> <domain>` |
 
 Without the helper the admin still edits and publishes `releases.json`; only the binary upload and
 one-click deploy need it.
+
+### Surge token (API authentication)
+
+The API replaces the CLI login: HTTP Basic with username `token` and your API token as the password.
+Mint one once (valid three years) and keep it outside the repo:
+
+```sh
+curl -X POST https://surge.surge.sh/token -u you@example.com:password
+# then
+printf 'SURGE_TOKEN=%s\nSURGE_DOMAIN=zeex.surge.sh\n' 'TOKEN_FROM_ABOVE' >> .env
+```
+
+The helper deploys with `PUT https://surge.surge.sh/<domain>`, `Content-Type: application/gzip`,
+`Accept: application/x-ndjson`, sending the folder as a tarball (same thing the CLI does). No
+`~/.netrc`, no interactive login. A scoped token (`"scope": ["zeex.surge.sh"]`) is enough.
+
+Password authentication is also supported by surge, but needs an MFA step on accounts with 2FA, so
+the token route is the one to automate. Accounts created through the API are unverified: their
+`*.surge.sh` domains stop serving after 90 minutes until the email is verified.
 
 ## Live updates without a deploy
 

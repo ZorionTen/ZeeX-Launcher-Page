@@ -436,7 +436,8 @@
 
     if (proxy) {
       job = api.helperHealth(proxy).then(function (health) {
-        log("Helper online" + (health.surge ? " (surge available)" : " (surge not installed)"), "dim");
+        log("Helper online · deploy via " + (health.deploy || "cli").toUpperCase() +
+          (health.deploy === "api" ? " (SURGE_TOKEN)" : " (npx surge)"), "dim");
         return api.uploadViaHelper(proxy, repo, Number(id), state.file, function (pct) {
           $("uploadProgress").textContent = pct + "%";
         });

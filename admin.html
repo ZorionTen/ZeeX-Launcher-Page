@@ -227,6 +227,13 @@
         <label for="deployCmd">Command</label>
         <input class="input mono" id="deployCmd" value="npx surge . zeex.surge.sh">
       </div>
+      <div class="note">
+        <b>Deploy authentication.</b> With <code>SURGE_TOKEN</code> in the helper's environment, deploys go
+        through the surge API (<code>PUT /&lt;domain&gt;</code>, gzip tarball) — no CLI login. Without it the
+        helper falls back to <code>npx surge</code>. Mint a token once with
+        <code>curl -X POST https://surge.surge.sh/token -u you@example.com:password</code>, or
+        <code>surge token</code> after a browser login.
+      </div>
       <div class="actions-bar">
         <button class="btn outline compact" id="btnCopyCmd" type="button">Copy command</button>
         <button class="btn primary compact" id="btnDeploy" type="button">Deploy with helper</button>

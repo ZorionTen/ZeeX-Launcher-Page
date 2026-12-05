@@ -13,6 +13,7 @@
  */
 import http from "node:http";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -118,7 +119,102 @@ function deploy(res, domain) {
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain || "")) {
     return send(res, 400, { message: "A surge domain is required, e.g. zeex.surge.sh" });
   }
+  if (process.env.SURGE_TOKEN) return deployViaApi(res, domain);
+  return deployViaCli(res, domain);
+}
 
+/* Surge API: PUT the domain with a gzipped tarball. No CLI, no login file.
+   https://surge.sh/docs/api/deploys */
+function readIgnore() {
+  const defaults = [".git", "node_modules", "tools", ".surgeignore", "README.md", "package.json", "package-lock.json"];
+  let extra = [];
+  try {
+    extra = readFileSync(path.join(ROOT, ".surgeignore"), "utf8")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#"));
+  } catch (error) { /* optional file */ }
+  return Array.from(new Set(defaults.concat(extra)));
+}
+
+function tarball() {
+  return new Promise((resolve, reject) => {
+    const args = ["czf", "-", "-C", ROOT];
+    readIgnore().forEach((entry) => {
+      const clean = entry.replace(/^\.\//, "").replace(/\/+$/, "");
+      args.push("--exclude", clean, "--exclude", "./" + clean);
+    });
+    args.push(".");
+
+    const child = spawn("tar", args, { stdio: ["ignore", "pipe", "pipe"] });
+    const chunks = [];
+    let errors = "";
+    child.stdout.on("data", (chunk) => chunks.push(chunk));
+    child.stderr.on("data", (chunk) => { errors += chunk.toString(); });
+    child.on("error", (error) => reject(new Error("Could not run tar: " + error.message)));
+    child.on("close", (code) => {
+      if (code !== 0) return reject(new Error("tar exited " + code + ": " + errors.trim()));
+      resolve(Buffer.concat(chunks));
+    });
+  });
+}
+
+async function deployViaApi(res, domain) {
+  const token = process.env.SURGE_TOKEN.trim();
+  let body;
+
+  try {
+    body = await tarball();
+  } catch (error) {
+    return send(res, 500, { message: error.message });
+  }
+
+  console.log(`[deploy] API ${domain} <- ${(body.length / 1024).toFixed(0)} KB gzip`);
+
+  try {
+    const upstream = await fetch("https://surge.surge.sh/" + encodeURIComponent(domain), {
+      method: "PUT",
+      headers: {
+        Authorization: "Basic " + Buffer.from("token:" + token).toString("base64"),
+        "Content-Type": "application/gzip",
+        Accept: "application/x-ndjson",
+        version: "0.58.1"
+      },
+      body
+    });
+
+    const text = await upstream.text();
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    let events = lines.map((line) => {
+      try { return JSON.parse(line); } catch (error) { return { raw: line }; }
+    });
+    if (!events.some((event) => event && typeof event === "object" &&
+      (event.type || event.msg || event.messages || event.message))) {
+      try { events = [JSON.parse(text)]; } catch (error) { /* keep the raw lines */ }
+    }
+    const info = events.find((event) => event.type === "info");
+    const failure = events.find((event) => event.type === "error" || event.messages || event.message);
+    const output = events.map((event) => event.msg || event.message || event.raw ||
+      (Array.isArray(event.messages) ? event.messages.join("; ") : JSON.stringify(event))).join("\n");
+
+    console.log(`[deploy] API HTTP ${upstream.status}${info ? " published" : ""}`);
+
+    if (upstream.ok && !failure) {
+      return send(res, 200, { ok: true, url: "https://" + domain, output });
+    }
+
+    return send(res, upstream.ok ? 502 : upstream.status, {
+      message: (failure && (failure.msg || failure.message || (failure.messages || []).join("; "))) ||
+        "surge refused the deploy (HTTP " + upstream.status + ")",
+      output
+    });
+  } catch (error) {
+    console.error("[deploy] API failed:", error.message);
+    return send(res, 502, { message: "surge API request failed: " + error.message });
+  }
+}
+
+function deployViaCli(res, domain) {
   console.log(`[deploy] npx surge ${ROOT} ${domain}`);
   const child = spawn("npx", ["--yes", "surge", ROOT, domain], {
     cwd: ROOT,
@@ -175,7 +271,14 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://" + HOST + ":" + PORT);
 
   if (req.method === "GET" && url.pathname === "/api/health") {
-    return send(res, 200, { ok: true, root: ROOT, uploads: true, surge: true, port: PORT });
+    return send(res, 200, {
+      ok: true,
+      root: ROOT,
+      uploads: true,
+      surge: true,
+      deploy: process.env.SURGE_TOKEN ? "api" : "cli",
+      port: PORT
+    });
   }
 
   if (req.method === "POST" && url.pathname === "/api/upload") {
@@ -203,7 +306,9 @@ server.listen(PORT, HOST, () => {
   console.log("  folder: " + ROOT);
   console.log("");
   console.log("  Uploads forward to uploads.github.com with the browser's token.");
-  console.log("  Deploy runs: npx surge <folder> <domain>");
+  console.log(process.env.SURGE_TOKEN
+    ? "  Deploy uses the surge API with SURGE_TOKEN (no CLI login needed)."
+    : "  Deploy runs: npx surge <folder> <domain> (set SURGE_TOKEN to deploy over the API).");
   console.log("  Stop with Ctrl+C.");
   console.log("");
 });
