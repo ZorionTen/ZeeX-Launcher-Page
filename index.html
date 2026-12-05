@@ -27,7 +27,7 @@
     <nav class="topnav" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#install">Install</a>
-      <a href="#changelog">Changelog</a>
+      <a href="versions.html">Versions</a>
       <a class="btn outline compact" data-download data-label="Download" href="#changelog">Download</a>
     </nav>
   </div>
@@ -226,10 +226,19 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Changelog</h2>
-        <p>Published builds, newest first. <a id="allReleases" href="https://github.com/ZorionTen/ZeeX-Launcher/releases">All releases on GitHub</a></p>
+        <p>Every published build lives on its own page — notes, dates and downloads.</p>
       </div>
-      <div class="releases" id="releaseList">
-        <div class="empty">Loading releases…</div>
+      <div class="card versions-teaser">
+        <div>
+          <h3 class="card-title">Version history</h3>
+          <div class="card-accent"></div>
+          <h3>The last ten builds, with notes</h3>
+          <p>Open a version to read what changed. Older releases stay on GitHub.</p>
+        </div>
+        <div class="actions-bar">
+          <a class="btn primary compact" href="versions.html">Browse versions</a>
+          <a class="btn outline compact" href="https://github.com/ZorionTen/ZeeX-Launcher/releases">GitHub releases</a>
+        </div>
       </div>
     </div>
   </section>
@@ -246,6 +255,7 @@
 </footer>
 
 <script src="assets/config.js"></script>
+<script src="assets/releases.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

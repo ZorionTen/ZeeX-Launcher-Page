@@ -7,11 +7,14 @@ no backend, no build step, no helper.
 Live: https://zeex.surge.sh · publish: https://github.com/ZorionTen/ZeeX-Launcher/releases
 
 ```
-index.html             product page: download, features, install, changelog
+index.html             product page: download, features, install, changelog teaser
+versions.html          top 10 releases as collapsible cards
 admin.html             how to publish (links to GitHub releases)
 404.html
 assets/styles.css      theme lifted from the launcher
-assets/site.js         GitHub releases -> download button + changelog
+assets/releases.js     shared GitHub release loading + markdown-ish notes
+assets/site.js         latest release -> download button + hero meta
+assets/versions.js     versions page cards
 assets/config.js       repo name, releases page, cache TTL
 ```
 
