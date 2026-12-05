@@ -1,0 +1,11 @@
+{
+  "name": "zeex-page",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ZeeX product page and release admin",
+  "scripts": {
+    "preview": "python3 -m http.server 8000",
+    "helper": "node tools/release-server.mjs",
+    "deploy": "npx --yes surge . zeex.surge.sh"
+  }
+}

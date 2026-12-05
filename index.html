@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeeX — VI Launcher</title>
+  <meta name="description" content="ZeeX is a small portable panel that edits the game's victory settings and starts it. Series S and X modes, DLSS, frame generation, prompts and diagnostics.">
+  <meta name="theme-color" content="#04080d">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:title" content="ZeeX — VI Launcher">
+  <meta property="og:description" content="The pre-flight settings panel for the game. Portable, no installer.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="monogram" aria-hidden="true">ZX</span>
+      <span>
+        <span class="brand-name">ZeeX</span>
+        <span class="brand-sub">VI Launcher</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#changelog">Changelog</a>
+      <a class="btn outline compact" data-download data-label="Download" href="#changelog">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap" style="border-top:none">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="spark" aria-hidden="true"></span> Pre-flight panel</span>
+        <h1>The settings panel the game <em>should</em> have shipped with.</h1>
+        <p class="lede">
+          ZeeX edits the same <code>victory-settings.txt</code> the in-game F1 menu uses, then starts the game.
+          Console modes, DLSS and frame generation, prompts and diagnostics — one window, no installer.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" data-download data-label="cta" href="#changelog">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg>
+            Download
+          </a>
+          <a class="btn outline" href="#install">How to run it</a>
+        </div>
+
+        <div class="hero-meta" id="heroMeta">
+          <span>Portable x64</span>
+          <span class="sep">·</span>
+          <span id="metaVersion">—</span>
+          <span class="sep">·</span>
+          <span id="metaSize">—</span>
+          <span class="sep">·</span>
+          <span id="metaDate">—</span>
+        </div>
+
+        <p class="trust">
+          <strong>No installer, no admin rights.</strong> One <code>ZLauncher.exe</code>.
+          The launcher checks GitHub for a newer build and swaps it in on the next play.
+        </p>
+      </div>
+
+      <div class="window" aria-hidden="true">
+        <div class="window-titlebar">
+          <span class="title-spark spark"></span>
+          <span class="title-text">ZEEX — VI LAUNCHER</span>
+          <span class="window-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="window-body">
+          <div class="window-side">
+            <div class="window-brand">
+              <span class="monogram">ZX</span>
+              <span><b>ZeeX</b><span>VI Launcher</span></span>
+            </div>
+            <div class="window-nav">
+              <div class="active">General</div>
+              <div>Advanced</div>
+              <div style="margin-top:auto;color:#4e677a">v1.0.0</div>
+            </div>
+          </div>
+          <div class="window-main">
+            <div class="window-heading">
+              <h4>General</h4>
+              <span class="window-folder">C:\Games\victory</span>
+            </div>
+            <div class="window-label">Console mode</div>
+            <div class="console-grid">
+              <div class="console-card">
+                <b>Series S</b>
+                <span>1080p picture, faster detail</span>
+              </div>
+              <div class="console-card selected">
+                <b>Series X</b>
+                <span>1440p picture, stock level of detail</span>
+              </div>
+            </div>
+            <div class="mock-row">
+              <span class="label">DLSS<span class="note">Draws below output and scales up</span></span>
+              <span class="mock-select">quality</span>
+            </div>
+            <div class="mock-row">
+              <span class="label">Frame generation<span class="note">FSR 3 on any card</span></span>
+              <span class="mock-select">off</span>
+            </div>
+            <div class="mock-row">
+              <span class="label">Frame rate cap<span class="note">The rate the title aims for</span></span>
+              <span class="mock-select">60</span>
+            </div>
+          </div>
+        </div>
+        <div class="window-foot">
+          <span class="spark status-dot"></span>
+          <span>Ready.</span>
+          <span class="btn primary">Save and play</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What it changes</h2>
+        <p>Every control maps to a line in the settings file. Nothing is hidden behind a preset, and both this panel and the F1 menu edit the same file.</p>
+      </div>
+
+      <div class="grid cols-3">
+        <article class="card">
+          <h3 class="card-title">Console modes</h3>
+          <div class="card-accent"></div>
+          <h3>Series S or Series X</h3>
+          <p>Pick the picture the game is drawn at: 1080p with faster detail, or 1440p at the stock level of detail. The subtitle and the available rows follow the choice.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Picture</h3>
+          <div class="card-accent"></div>
+          <h3>DLSS, frame generation, sharpening</h3>
+          <p>Quality through ultra performance, DLAA, 2× to 4× frame generation with FSR 3 or DLSS, an honest frame rate cap and a five-tap sharpen after the upscale.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Performance</h3>
+          <div class="card-accent"></div>
+          <h3>Texture and pipeline budgets</h3>
+          <p>Cap the largest texture edge, set how much video memory the queue may use, and choose whether a missing pipeline stutters the frame or drops the draw.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Input</h3>
+          <div class="card-accent"></div>
+          <h3>Prompts that match the device</h3>
+          <p>Enhanced keyboard and gamepad glyphs from the victory folder, or the game's own icons. Mouse and keyboard input stays one switch away.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Diagnostics</h3>
+          <div class="card-accent"></div>
+          <h3>When something needs naming</h3>
+          <p>Command traces per host list, console shader dumps and an on-screen frame rate line. Off by default; kept out of the way when unused.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Updates</h3>
+          <div class="card-accent"></div>
+          <h3>Quiet, one check per start</h3>
+          <p>If a newer build exists it downloads beside the game and installs on the next play, keeping the previous one as <code>ZX.exe.bak</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Run it</h2>
+        <p>It is a portable executable. Windows may show a SmartScreen prompt for an unsigned build — that is expected.</p>
+      </div>
+
+      <div class="grid cols-2" style="align-items:start">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div>
+              <b>Download and unpack</b>
+              <p>Grab <code>ZLauncher.exe</code> and put it anywhere you keep tools. It does not install or register anything.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div>
+              <b>Point it at the game</b>
+              <p>Press <em>Choose…</em> in the header and select the game folder. The path is written to <code>launcher.json</code> and <code>game-dir.txt</code> under <code>%LOCALAPPDATA%\victory\</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div>
+              <b>Save and play</b>
+              <p>Settings are written only when you press Save or Save and play. The unsaved-changes marker shows when the panel differs from the file.</p>
+            </div>
+          </div>
+          <div class="note">
+            A <code>layout.json</code> beside the exe overrides the embedded panel, so rows can be adjusted without rebuilding the app.
+          </div>
+        </div>
+
+        <div class="specs">
+          <div><dt>Platform</dt><dd>Windows 10 / 11, 64-bit</dd></div>
+          <div><dt>Format</dt><dd>Portable executable — no installer</dd></div>
+          <div><dt>Shipping</dt><dd><code>ZLauncher.exe</code>, no runtime needed</dd></div>
+          <div><dt>Writes</dt><dd><code>%LOCALAPPDATA%\victory\</code></dd></div>
+          <div><dt>Settings file</dt><dd><code>victory-settings.txt</code>, same as the F1 menu</dd></div>
+          <div><dt>Updates</dt><dd>Checked once per start from GitHub</dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/ZorionTen/ZeeX-Launcher">github.com/ZorionTen/ZeeX-Launcher</a></dd></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="changelog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Changelog</h2>
+        <p>Published builds, newest first. <span class="mono" id="lastUpdated" style="border:0;background:none;padding:0;color:#6f8ca3"></span></p>
+      </div>
+      <div class="releases" id="releaseList">
+        <div class="empty">Loading releases…</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> ZorionTen · ZeeX is an unofficial launcher.</span>
+    <span class="footer-links">
+      <a href="https://github.com/ZorionTen/ZeeX-Launcher">Source</a>
+      <a href="admin.html">Admin</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

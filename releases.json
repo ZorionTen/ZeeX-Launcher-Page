@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-05T00:00:00.000Z",
+  "latest": "1.0.0",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "channel": "stable",
+      "date": "2026-12-05",
+      "size": 0,
+      "sha256": "",
+      "url": "",
+      "notes": [
+        "First public build of the ZeeX VI Launcher.",
+        "Series S and Series X console modes, DLSS and frame generation controls.",
+        "Writes the same victory-settings.txt the in-game F1 menu uses.",
+        "Portable ZLauncher.exe — no installer, no admin rights."
+      ],
+      "sourceUrl": "https://github.com/ZorionTen/ZeeX-Launcher"
+    }
+  ]
+}
