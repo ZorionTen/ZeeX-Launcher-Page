@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>ZeeX — Admin</title>
+  <title>ZeeX — Upload release</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -16,7 +16,7 @@
       <span class="monogram" aria-hidden="true">ZX</span>
       <span>
         <span class="brand-name">ZeeX</span>
-        <span class="brand-sub">Release admin</span>
+        <span class="brand-sub">Upload release</span>
       </span>
     </a>
     <div style="display:flex;align-items:center;gap:12px">
@@ -26,241 +26,45 @@
   </div>
 </header>
 
-<main class="wrap admin-main">
+<main class="wrap admin-main" style="max-width:640px">
 
-  <div class="note">
-    This page is static. The GitHub token is kept in this browser's <code>localStorage</code> and sent only to
-    <code>api.github.com</code> / <code>uploads.github.com</code>. Use a fine-grained token with
-    <b>Contents: read &amp; write</b> and <b>Releases: read &amp; write</b> on the repositories below.
-  </div>
-
-  <!-- ---------------------------------------------------------- connection -->
   <section class="panel">
     <div class="panel-head">
-      <h2>Connection</h2>
-      <span class="hint" id="connState">Not checked</span>
-    </div>
-    <div class="panel-body">
-      <form class="field" id="tokenForm" autocomplete="off">
-        <label for="token">GitHub token</label>
-        <input class="input mono" id="token" type="password" placeholder="github_pat_…" autocomplete="off">
-        <small>Fine-grained PAT. Never committed to the site.</small>
-      </form>
-      <div class="row-3">
-        <div class="field">
-          <label for="srcOwner">Source owner (private)</label>
-          <input class="input" id="srcOwner" placeholder="ZorionTen">
-        </div>
-        <div class="field">
-          <label for="srcName">Source repo</label>
-          <input class="input" id="srcName" placeholder="ZeeX-Launcher">
-        </div>
-        <div class="field">
-          <label for="siteBranch">Site branch</label>
-          <input class="input" id="siteBranch" placeholder="main">
-        </div>
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label for="siteOwner">Site owner (public releases.json)</label>
-          <input class="input" id="siteOwner" placeholder="ZorionTen">
-        </div>
-        <div class="field">
-          <label for="siteName">Site repo</label>
-          <input class="input" id="siteName" placeholder="ZeeX-Launcher-Page">
-        </div>
-      </div>
-      <div class="actions-bar">
-        <button class="btn primary compact" id="btnTest" type="button">Test token</button>
-        <button class="btn ghost compact" id="btnForget" type="button">Forget token</button>
-      </div>
-      <div class="field">
-        <label for="proxyUrl">Local helper</label>
-        <input class="input mono" id="proxyUrl" placeholder="http://127.0.0.1:8787">
-        <small>Required for build upload and one-click deploy. Start it with <code>node tools/release-server.mjs</code>.</small>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------- build + release -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Release</h2>
-      <span class="hint">Upload is manual — the app repo is private</span>
+      <h2>New release</h2>
+      <span class="hint" id="health">helper: checking…</span>
     </div>
     <div class="panel-body">
 
       <div class="drop" id="drop">
-        <b>Choose the build, or drop it here</b>
-        <span>ZLauncher.exe · size and SHA-256 are read in the browser</span>
-        <input type="file" id="fileInput">
+        <b>Drop ZLauncher.exe here</b>
+        <span>or click to choose · the version comes from the file name</span>
+        <input type="file" id="fileInput" accept=".exe">
       </div>
 
-      <div class="chips" id="fileChips">
-        <span class="chip">no file selected</span>
-      </div>
-
-      <div class="row-3">
-        <div class="field">
-          <label for="relVersion">Version</label>
-          <input class="input mono" id="relVersion" placeholder="1.0.1">
-        </div>
-        <div class="field">
-          <label for="relTag">Tag</label>
-          <input class="input mono" id="relTag" placeholder="v1.0.1">
-        </div>
-        <div class="field">
-          <label for="relChannel">Channel</label>
-          <select class="select" id="relChannel">
-            <option value="stable">stable</option>
-            <option value="beta">beta</option>
-            <option value="nightly">nightly</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="relDate">Date</label>
-          <input class="input" id="relDate" type="date">
-        </div>
-        <div class="field">
-          <label for="assetUrl">Download URL</label>
-          <input class="input mono" id="assetUrl" placeholder="filled after upload, or downloads/ZLauncher.exe">
-          <small>Leave as a site-relative path for a hand-copied build.</small>
-        </div>
+      <div class="mono" id="fileLine" style="border:0;background:none;padding:0;font-size:11.5px;color:#6f8ca3">
+        No build selected.
       </div>
 
       <div class="field">
-        <label for="relNotes">Notes — one line per bullet</label>
-        <textarea class="textarea" id="relNotes" placeholder="Series X mode now defaults to 1440p&#10;Fixed prompt glyphs on gamepad"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="relSource">Source tag URL (optional)</label>
-        <input class="input mono" id="relSource" placeholder="https://github.com/ZorionTen/ZeeX-Launcher/releases/tag/v1.0.1">
-      </div>
-
-      <div class="note warn" id="uploadWarn" hidden>
-        The selected build target is the private source repo. Its asset URL will not open for the public.
-        Upload to the public site repo instead, or keep a copy in <code>downloads/</code>.
-      </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="uploadTarget">Upload target</label>
-          <select class="select" id="uploadTarget">
-            <option value="site">Public site repo — releases</option>
-            <option value="source">Private source repo</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="releaseId">Release ID</label>
-          <input class="input mono" id="releaseId" placeholder="create one, or pick from the list below">
-          <small>An existing release in the selected repo receives the asset.</small>
-        </div>
+        <label for="notes">Release notes</label>
+        <textarea class="textarea" id="notes" rows="6" placeholder="One line per bullet&#10;Series X mode defaults to 1440p&#10;Fixed gamepad prompt glyphs"></textarea>
       </div>
 
       <div class="actions-bar">
-        <button class="btn outline compact" id="btnCreateRelease" type="button">Create release</button>
-        <button class="btn primary compact" id="btnUpload" type="button" disabled>Upload build</button>
-        <span class="spacer"></span>
-        <span class="mono" id="uploadProgress" style="border:0;background:none;color:#6f8ca3;font-size:11px"></span>
+        <button class="btn primary compact" id="publish" type="button" disabled>Publish release</button>
+        <span class="mono" id="state" style="border:0;background:none;padding:0;color:#6f8ca3;font-size:11px"></span>
       </div>
 
-      <div class="actions-bar">
-        <button class="btn outline compact" id="btnPublish" type="button">Publish releases.json</button>
-        <button class="btn ghost compact" id="btnDownload" type="button">Download releases.json</button>
-        <span class="spacer"></span>
-        <span class="mono" id="publishState" style="border:0;background:none;color:#6f8ca3;font-size:11px"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------- github releases -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>GitHub releases</h2>
-      <span class="hint">Read from the private source repo</span>
-    </div>
-    <div class="panel-body">
-      <div class="actions-bar">
-        <button class="btn outline compact" id="btnLoadGh" type="button">Load releases</button>
-        <span class="spacer"></span>
-        <span class="mono" id="ghState" style="border:0;background:none;color:#6f8ca3;font-size:11px"></span>
-      </div>
-      <div class="release-list" id="ghList">
-        <div class="empty" style="padding:18px">Load releases to import notes, tags and assets.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------- published -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Published on the site</h2>
-      <span class="hint" id="publishedState">releases.json</span>
-    </div>
-    <div class="panel-body">
-      <div class="actions-bar">
-        <button class="btn outline compact" id="btnLoadPublished" type="button">Reload releases.json</button>
-      </div>
-      <div class="release-list" id="publishedList">
-        <div class="empty" style="padding:18px">Not loaded yet.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------- deploy -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Deploy</h2>
-      <span class="hint">surge.sh</span>
-    </div>
-    <div class="panel-body">
-      <p style="margin:0;color:#8aa0b6;font-size:12.5px;line-height:1.65">
-        Publishing writes <code>releases.json</code> to the public repo. If
-        <code>remoteReleases</code> in <code>assets/config.js</code> points at that raw file, the site updates
-        without a deploy. Otherwise deploy the folder again:
+      <p class="admin-help">
+        Creates the GitHub release, uploads the build, updates <code>releases.json</code> and deploys the site.
+        The helper must be running: <code>node --env-file=.env tools/release-server.mjs</code>
       </p>
-      <div class="field">
-        <label for="deployCmd">Command</label>
-        <input class="input mono" id="deployCmd" value="npx surge . zeex.surge.sh">
-      </div>
-      <div class="note">
-        <b>Deploy authentication.</b> With <code>SURGE_TOKEN</code> in the helper's environment, deploys go
-        through the surge API (<code>PUT /&lt;domain&gt;</code>, gzip tarball) — no CLI login. Without it the
-        helper falls back to <code>npx surge</code>. Mint a token once with
-        <code>curl -X POST https://surge.surge.sh/token -u you@example.com:password</code>, or
-        <code>surge token</code> after a browser login.
-      </div>
-      <div class="actions-bar">
-        <button class="btn outline compact" id="btnCopyCmd" type="button">Copy command</button>
-        <button class="btn primary compact" id="btnDeploy" type="button">Deploy with helper</button>
-        <span class="mono" id="deployState" style="border:0;background:none;color:#6f8ca3;font-size:11px"></span>
-        <a class="btn ghost compact" href="https://surge.sh/help/getting-started-with-surge" target="_blank" rel="noopener">Surge docs</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- ---------------------------------------------------------- log -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>API log</h2>
-      <span class="hint">last 100 lines</span>
-    </div>
-    <div class="panel-body">
-      <pre class="log" id="log"></pre>
-      <div class="actions-bar">
-        <button class="btn ghost compact" id="btnClearLog" type="button">Clear</button>
-      </div>
     </div>
   </section>
 
 </main>
 
-<script src="assets/config.js"></script>
-<script src="assets/api.js"></script>
 <script src="assets/admin.js"></script>
 </body>
 </html>

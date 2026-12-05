@@ -1,114 +1,93 @@
-# ZeeX — product page + release admin
+# ZeeX — product page + release upload
 
-Static single-page site for **ZeeX — VI Launcher**, themed after the app's own panel
-(`src/styles.css` in `ZorionTen/ZeeX-Launcher`). Plain HTML/CSS/JS, no build step, meant for
-[surge.sh](https://surge.sh).
+Static site for **ZeeX — VI Launcher**, themed after the launcher's own panel. Plain HTML/CSS/JS,
+no build step, hosted on [surge.sh](https://surge.sh).
+
+Live: https://zeex.surge.sh · admin: https://zeex.surge.sh/admin.html
 
 ```
 index.html                 product page (download, features, install, changelog)
-admin.html                 release admin
+admin.html                 upload a build + release notes
 404.html
 releases.json              published releases the page reads
 assets/styles.css          theme lifted from the launcher
-assets/site.js             download + changelog rendering
-assets/admin.js            admin workflow
-assets/api.js              GitHub REST client
-assets/config.js           repo names, paths, helper URL
-tools/release-server.mjs   local helper: asset upload + surge deploy
+assets/site.js             download button + changelog
+assets/admin.js            the admin form
+assets/config.js           repo names, paths
+tools/release-server.mjs   local helper: GitHub release + upload + releases.json + deploy
 downloads/                 optional hand-copied ZLauncher.exe
 ```
 
 ## Preview
 
 ```sh
-python3 -m http.server 8000
-# open http://127.0.0.1:8000/
+python3 -m http.server 8000    # http://127.0.0.1:8000/
 ```
 
 `file://` will not work — `site.js` fetches `releases.json`.
 
-## Deploy
+## Admin
+
+The admin page has exactly two inputs: the `.exe` and the release notes. Pressing **Publish
+release** creates the GitHub release, uploads the build, rewrites `releases.json` and deploys the
+site — all done by the local helper. No token, repo field, or GitHub knowledge in the browser.
+
+Set up `.env` once (copy `.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | fine-grained PAT with **Contents: read & write** and **Releases: read & write** on the site repo |
+| `GITHUB_REPO` | site repo, default `ZorionTen/ZeeX-Launcher-Page` |
+| `GITHUB_BRANCH` | default `main` |
+| `SURGE_TOKEN` | surge API token (`POST https://surge.surge.sh/token`, or `surge token`) |
+| `SURGE_DOMAIN` | default `zeex.surge.sh` |
+| `DRY_RUN` | `1` exercises the flow without publishing |
+
+```sh
+node --env-file=.env tools/release-server.mjs   # http://127.0.0.1:8787
+```
+
+Then open the admin page. The header shows `helper: ready · owner/repo`, or what is missing.
+
+- **Version** is taken from the file name (`ZLauncher-1.0.1.exe` → `1.0.1`); without a semver it
+  falls back to today's date as `YYYY.MM.DD`. Re-uploading the same version replaces its asset and
+  notes instead of duplicating it.
+- **Notes** are one line per bullet; blank lines are dropped.
+- Only `.exe` uploads are accepted, up to 512 MB.
+
+The helper binds to `127.0.0.1`, accepts browser origins from localhost and `*.surge.sh`, and keeps
+both tokens server-side. It exposes:
+
+| Endpoint | Method | Purpose |
+| --- | --- | --- |
+| `/api/health` | GET | `{ repo, domain, github, surge, dryRun }` |
+| `/api/release` | POST | Raw `.exe` body, `x-filename`, base64 `x-notes` → publishes everything |
+
+### Why a helper at all
+
+`uploads.github.com` sends no CORS headers, so a browser cannot attach an asset to a release. The
+helper makes that hop, and also runs the surge deploy so one button covers the whole release. Keep
+it running only while you publish.
+
+## Deploying the site itself
+
+The publish flow deploys automatically. For a manual deploy (HTML/CSS changes):
 
 ```sh
 npx surge . zeex.surge.sh
 ```
 
-The first run asks for an email/password (creates the surge account). Later runs are one command.
-The deploy command shown in the admin panel defaults to `npx surge . zeex.surge.sh`; edit that field
-(and the command above) if your domain differs, or set `SURGE_DOMAIN` for the helper.
-
-## Publishing a release
-
-The app repo is private, so nothing is pulled automatically by visitors. Upload is manual.
-
-1. **Build** the launcher: `npm run dist` in the app repo → `dist/ZLauncher.exe`.
-2. Open `admin.html`.
-3. Paste a **fine-grained GitHub token** with:
-   - `Contents: read & write` on the public site repo (`releases.json`),
-   - `Releases: read & write` on the public site repo (asset upload),
-   - `Releases: read & write` on the private source repo (optional, to import tags/notes).
-4. Fill version, tag, date and notes. Drop the `.exe` — size and SHA-256 are computed in the browser.
-5. **Create release** → creates the GitHub release in the public site repo, then **Upload build**
-   → attaches the file. The download URL is filled with GitHub's public asset URL.
-6. **Publish releases.json** → commits `releases.json` to the public site repo.
-7. **Deploy with helper** (or `npx surge . <domain>`).
-
-The token lives in this browser's `localStorage` and is only sent to GitHub and to the local
-helper. It is never written into the site.
-
-### Why the helper exists
-
-`uploads.github.com` does not send CORS headers, so a browser cannot POST a release asset to it.
-`tools/release-server.mjs` (Node 18+, no dependencies) makes that hop and can run the surge deploy:
+or with the API token, no login file:
 
 ```sh
-node tools/release-server.mjs          # http://127.0.0.1:8787
-PORT=9000 node tools/release-server.mjs
-SURGE_TOKEN=… node tools/release-server.mjs   # deploy through the surge API
-node --env-file=.env tools/release-server.mjs # or keep the token in .env (gitignored)
+tar czf /tmp/site.tgz --exclude .env --exclude .git --exclude tools --exclude node_modules -C . .
+curl -X PUT https://surge.surge.sh/zeex.surge.sh \
+  -u "token:$SURGE_TOKEN" \
+  -H "Content-Type: application/gzip" -H "Accept: application/x-ndjson" \
+  --data-binary @/tmp/site.tgz
 ```
 
-It binds to `127.0.0.1` only and accepts browser origins from localhost and `*.surge.sh`.
-
-| Endpoint | Method | Purpose |
-| --- | --- | --- |
-| `/api/health` | GET | `{ ok, root, deploy: "api" \| "cli" }` |
-| `/api/upload?owner=&repo=&release=&name=` | POST | Forwards the raw body + `Authorization: Bearer <token>` to the GitHub release asset API |
-| `/api/deploy` | POST | `{ "domain": "zeex.surge.sh" }` → surge API when `SURGE_TOKEN` is set, otherwise `npx surge <folder> <domain>` |
-
-Without the helper the admin still edits and publishes `releases.json`; only the binary upload and
-one-click deploy need it.
-
-### Surge token (API authentication)
-
-The API replaces the CLI login: HTTP Basic with username `token` and your API token as the password.
-Mint one once (valid three years) and keep it outside the repo:
-
-```sh
-curl -X POST https://surge.surge.sh/token -u you@example.com:password
-# then
-printf 'SURGE_TOKEN=%s\nSURGE_DOMAIN=zeex.surge.sh\n' 'TOKEN_FROM_ABOVE' >> .env
-```
-
-The helper deploys with `PUT https://surge.surge.sh/<domain>`, `Content-Type: application/gzip`,
-`Accept: application/x-ndjson`, sending the folder as a tarball (same thing the CLI does). No
-`~/.netrc`, no interactive login. A scoped token (`"scope": ["zeex.surge.sh"]`) is enough.
-
-Password authentication is also supported by surge, but needs an MFA step on accounts with 2FA, so
-the token route is the one to automate. Accounts created through the API are unverified: their
-`*.surge.sh` domains stop serving after 90 minutes until the email is verified.
-
-## Live updates without a deploy
-
-By default the page reads the deployed `releases.json`, so publishing metadata needs a surge deploy.
-To skip that, point the public page at the raw file in the site repo:
-
-```js
-// assets/config.js
-remoteReleases: "https://raw.githubusercontent.com/ZorionTen/ZeeX-Launcher-Page/main/releases.json"
-```
-
-Then **Publish releases.json** is enough; GitHub serves the new file in about a minute.
+`.surgeignore` and the helper's tarball both exclude `.env` and `tools/`.
 
 ## releases.json
 
@@ -123,23 +102,20 @@ Then **Publish releases.json** is enough; GitHub serves the new file in about a 
       "channel": "stable",
       "date": "2026-12-05",
       "size": 82534400,
-      "sha256": "…",
-      "url": "https://github.com/…/ZLauncher.exe",
+      "sha256": "",
+      "url": "https://github.com/…/releases/download/v1.0.0/ZLauncher.exe",
       "notes": ["one line per bullet"],
-      "sourceUrl": "https://github.com/ZorionTen/ZeeX-Launcher/releases/tag/v1.0.0"
+      "sourceUrl": "https://github.com/…/releases/tag/v1.0.0"
     }
   ]
 }
 ```
 
-Newest first. `url` may also be a site-relative path such as `downloads/ZLauncher.exe` when the
-build is copied into the deploy folder by hand.
+Newest first. The helper writes this file and the page reads the deployed copy.
 
 ## Notes
 
-- The site never links to the private source repository's assets; only the public site repo is
-  reachable by visitors.
-- `admin.html` is `noindex` and blocked in `robots.txt`, but it is a static page — the token is the
-  only thing protecting it, so treat the token as the credential and revoke it when done.
-- Brand colours and component styles come from the launcher's `styles.css` (`#04080d` background,
-  `#22b8ff` accent, `#16324a` borders, Segoe UI / Cascadia Mono).
+- The app source repo stays private; visitors only ever see this repo's public release assets.
+- `admin.html` is `noindex` and blocked in `robots.txt`, but it is a static page — the tokens on the
+  helper are the real protection. Don't commit `.env`.
+- Theme colours: `#04080d` background, `#22b8ff` accent, `#16324a` borders, Segoe UI / Cascadia Mono.
