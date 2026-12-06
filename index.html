@@ -28,7 +28,7 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="versions.html">Versions</a>
-      <a class="btn outline compact" data-download data-label="Download" href="#changelog">Download</a>
+      <a class="btn outline compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
     </nav>
   </div>
 </header>
@@ -42,29 +42,33 @@
         <h1>The settings panel the game <em>should</em> have shipped with.</h1>
         <p class="lede">
           ZeeX edits the same <code>victory-settings.txt</code> the in-game F1 menu uses, then starts the game.
-          Console modes, DLSS and frame generation, prompts and diagnostics — one window, no installer.
+          Console modes, DLSS and frame generation, prompts and diagnostics — one window, nothing hidden.
         </p>
 
         <div class="hero-actions">
-          <a class="btn primary" data-download data-label="cta" href="#changelog">
+          <a class="btn primary" data-download data-kind="installer" data-label="cta" href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">
             <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg>
-            Download
+            Download installer
           </a>
-          <a class="btn outline" href="#install">How to run it</a>
+          <a class="btn outline" data-download data-kind="portable" href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Portable .exe</a>
         </div>
 
+        <p class="hero-note" id="heroSizes">Installer and portable builds.</p>
+        <p class="hero-note">
+          <b>Installer</b> installs per user — no admin rights. <b>Portable</b> is one
+          <code>ZLauncher.exe</code> that unpacks itself on every start, so it takes a few seconds longer.
+        </p>
+
         <div class="hero-meta" id="heroMeta">
-          <span>Portable x64</span>
+          <span>Windows x64</span>
           <span class="sep">·</span>
           <span id="metaVersion">—</span>
-          <span class="sep">·</span>
-          <span id="metaSize">—</span>
           <span class="sep">·</span>
           <span id="metaDate">—</span>
         </div>
 
         <p class="trust">
-          <strong>No installer, no admin rights.</strong> One <code>ZLauncher.exe</code>.
+          <strong>No admin rights, either build.</strong>
           The launcher checks GitHub for a newer build and swaps it in on the next play.
         </p>
       </div>
@@ -186,8 +190,8 @@
           <div class="step">
             <span class="step-num">1</span>
             <div>
-              <b>Download and unpack</b>
-              <p>Grab <code>ZLauncher.exe</code> and put it anywhere you keep tools. It does not install or register anything.</p>
+              <b>Pick a build</b>
+              <p>The installer unpacks once, per user. The portable <code>ZLauncher.exe</code> unpacks itself on every start — put it anywhere you keep tools.</p>
             </div>
           </div>
           <div class="step">
@@ -212,7 +216,7 @@
         <div class="specs">
           <div><dt>Platform</dt><dd>Windows 10 / 11, 64-bit</dd></div>
           <div><dt>Format</dt><dd>Portable executable — no installer</dd></div>
-          <div><dt>Shipping</dt><dd><code>ZLauncher.exe</code>, no runtime needed</dd></div>
+          <div><dt>Shipping</dt><dd>Installer + portable <code>.exe</code></dd></div>
           <div><dt>Writes</dt><dd><code>%LOCALAPPDATA%\victory\</code></dd></div>
           <div><dt>Settings file</dt><dd><code>victory-settings.txt</code>, same as the F1 menu</dd></div>
           <div><dt>Updates</dt><dd>Checked once per start from GitHub</dd></div>

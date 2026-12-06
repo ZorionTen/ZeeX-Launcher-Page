@@ -13,10 +13,25 @@
     }
 
     mount.innerHTML = list.map(function (release, index) {
-      var asset = R.assetFor(release);
+      var builds = R.buildsFor(release);
       var tag = release.tag_name || release.name || "";
-      var meta = [R.dateOf(release.published_at), asset ? R.bytes(asset.size) : ""]
-        .filter(Boolean).join(" · ");
+      var sizes = [];
+
+      if (builds.installer) sizes.push("Installer " + R.bytes(builds.installer.size));
+      if (builds.portable) sizes.push("Portable " + R.bytes(builds.portable.size));
+
+      var actions = "";
+      if (builds.installer) {
+        actions += '<a class="btn primary compact version-download" href="' +
+          R.esc(builds.installer.browser_download_url) + '" download>Installer</a>';
+      }
+      if (builds.portable) {
+        actions += '<a class="btn outline compact version-download" href="' +
+          R.esc(builds.portable.browser_download_url) + '" download>Portable</a>';
+      }
+      if (!actions) {
+        actions = '<a class="btn outline compact" href="' + R.esc(release.html_url) + '">Release page</a>';
+      }
 
       return '<details class="version"' + (index === 0 ? " open" : "") + ">" +
         '<summary class="version-head">' +
@@ -26,17 +41,14 @@
           '<span class="version-name">' + R.esc(tag) + "</span>" +
           (index === 0 ? '<span class="release-tag">latest</span>' : "") +
           (release.prerelease ? '<span class="release-tag beta">pre-release</span>' : "") +
-          '<span class="version-date">' + R.esc(meta) + "</span>" +
-          (asset
-            ? '<a class="btn outline compact version-download" href="' +
-              R.esc(asset.browser_download_url) + '" download>Download</a>'
-            : '<a class="btn outline compact" href="' + R.esc(release.html_url) + '">Release page</a>') +
+          '<span class="version-date">' + R.esc(R.dateOf(release.published_at)) + "</span>" +
+          '<span class="version-actions">' + actions + "</span>" +
         "</summary>" +
         '<div class="version-body">' +
           R.notesHtml(release.body) +
           '<div class="version-foot">' +
             '<a href="' + R.esc(release.html_url) + '" target="_blank" rel="noopener">Release on GitHub</a>' +
-            (asset ? "<span>" + R.esc(asset.name) + "</span>" : "") +
+            (sizes.length ? "<span>" + R.esc(sizes.join(" · ")) + "</span>" : "") +
           "</div>" +
         "</div>" +
       "</details>";

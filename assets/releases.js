@@ -33,6 +33,21 @@
       exes[0] || null;
   }
 
+  /* installer = *Setup*.exe, portable = the plain ZLauncher.exe */
+  function buildsFor(release) {
+    var exes = ((release && release.assets) || [])
+      .filter(function (asset) { return /\.exe$/i.test(asset.name); });
+
+    var installer = exes.filter(function (asset) { return /setup|install/i.test(asset.name); })[0] || null;
+
+    var portable = exes.filter(function (asset) {
+      if (asset === installer) return false;
+      return /^zlauncher\.exe$/i.test(asset.name) || /portable/i.test(asset.name);
+    })[0] || exes.filter(function (asset) { return asset !== installer; })[0] || null;
+
+    return { installer: installer, portable: portable };
+  }
+
   function inline(text) {
     var out = esc(text);
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -165,6 +180,7 @@
   window.ZeeXReleases = {
     load: load,
     assetFor: assetFor,
+    buildsFor: buildsFor,
     notesHtml: notesHtml,
     esc: esc,
     bytes: bytes,

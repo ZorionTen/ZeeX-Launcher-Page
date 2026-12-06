@@ -859,3 +859,24 @@ code, .mono {
 
 .version-body code { font-size: 11.5px; }
 .version-body strong { color: #dcebf2; font-weight: 600; }
+
+.hero-note {
+  margin: 14px 0 0;
+  max-width: 54ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero-note + .hero-note { margin-top: 4px; }
+.hero-note b { color: #cfe3f2; font-weight: 600; }
+.hero-note code { font-size: 11.5px; }
+
+#heroSizes {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #6f8ca3;
+}
+
+.version-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+.version-actions .btn { width: auto; }

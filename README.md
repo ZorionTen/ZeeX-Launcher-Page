@@ -23,12 +23,12 @@ assets/config.js       repo name, releases page, cache TTL
 Nothing to deploy. On GitHub:
 
 1. Draft a release on `ZorionTen/ZeeX-Launcher` with tag `vX.Y.Z`.
-2. Attach `ZLauncher.exe`.
+2. Attach `ZeeX-Launcher-Setup-X.Y.Z.exe` and `ZLauncher.exe`.
 3. Paste notes — one bullet per line.
 
 The page fetches `https://api.github.com/repos/ZorionTen/ZeeX-Launcher/releases`, takes the newest
-non-draft release, prefers the asset named `ZLauncher.exe`, and caches the list in `sessionStorage`
-for ten minutes. Unauthenticated API calls are limited to 60/hour per visitor IP; the cache keeps
+non-draft release, and exposes both builds: installer (`*Setup*.exe`) and portable (`ZLauncher.exe`).
+The list is cached in `sessionStorage` for ten minutes. Unauthenticated API calls are limited to 60/hour per visitor IP; the cache keeps
 normal browsing under that. If the API is unavailable, the page falls back to the last cached list,
 then to the GitHub releases page.
 
