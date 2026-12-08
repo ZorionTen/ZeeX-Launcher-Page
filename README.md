@@ -10,7 +10,6 @@ Live: https://zeex.surge.sh · publish: https://github.com/ZorionTen/ZeeX-Launch
 index.html             home: download, features, FPS chart, install, changelog teaser
 performance.html       full measurements, stats, change list, bigger chart
 versions.html          top 10 releases as collapsible cards
-admin.html             how to publish (links to GitHub releases)
 404.html
 assets/styles.css      theme lifted from the launcher
 assets/launcher.png    real launcher screenshot used in the hero
@@ -75,5 +74,5 @@ npx surge . zeex.surge.sh
 
 - The app repo was made public, so release assets are reachable by visitors; the page never links to
   the build system or source files directly.
-- `admin.html` is just two GitHub links, `noindex`, and blocked in `robots.txt`.
+- The site is fully static and public: no admin page, no tokens, no write endpoints.
 - Theme colours: `#04080d` background, `#22b8ff` accent, `#16324a` borders, Segoe UI / Cascadia Mono.
