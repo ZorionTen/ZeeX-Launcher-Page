@@ -1185,6 +1185,7 @@ table.perf tr.warm-row td { background: rgba(243, 106, 123, 0.04); }
 }
 
 .chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.chart-legend-note { margin-left: auto; color: #6f8ca3; font-size: 10.5px; }
 
 .chart-legend i {
   width: 22px;

@@ -39,10 +39,20 @@ then to the GitHub releases page.
 
 ## Performance data
 
-`assets/perf-data.js` is a mirror of the engine repo's `docs/perf-history.md` (fixed two-lap route,
-RTX 3060 / Ryzen 7 9700X). Update it when a new row is added there; the home chart and the
-performance page both read it. `max_fps` is an estimate mirrored from the p90 spread (the
-run logs behind the early rows are gone); 1% low is `1000 / p99`. The 360p → 720p scene change on 6 Dec is marked on the chart and in
+The pages fetch `docs/perf-data.json` from the public engine repo at load:
+
+```
+https://raw.githubusercontent.com/ZorionTen/ZeeX-Launcher/main/docs/perf-data.json
+```
+
+Fetched with `cache: "no-store"`, then cached in `sessionStorage` for five minutes. If the request
+fails, the last cached copy wins, then `assets/perf-data.js` (bundled snapshot, shipped with the
+site). Raw GitHub can lag 1–5 minutes behind a push; a reload after that picks the new row up — no
+deploy.
+
+`max_fps` is written by the engine logger where the run log exists; `null` means the log is gone and
+the page estimates it from `p90_ms` (hollow dot). 1% low is the stored value, or `1000 / p99`.
+`fps` is always the logged value; the page never recomputes it. The 360p → 720p scene change on 6 Dec is marked on the chart and in
 the table, so rows are not compared across it.
 
 ## Preview
