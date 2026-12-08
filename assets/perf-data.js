@@ -3,36 +3,42 @@ window.ZEEX_PERF = {
   rig: "RTX 3060 12 GB · Ryzen 7 9700X · 32 GB @ 5200",
   method: "Fixed route (Home → across the ocean and back), 2 laps, gameplay ticks only, medians from the 5 s frame lines.",
   source: "docs/perf-history.md",
-  sceneNote: "The scene grew from 360p to 720p on 6 Dec — rows before and after are not directly comparable.",
+  sceneNote: "Scene 360p → 720p on 6 Dec; rows are not comparable across it. Peak estimated, 1% low = 1000 / p99.",
 
   rows: [
     {
       date: "2026-12-04", name: "Victory (pre-rebase)", label: "old tree",
+      max_fps: 21.5,
       fps: 12.9, median_ms: 77.4, p90_ms: 108.2, p99_ms: 285.0,
       draws: 5779, prep_ms: 61.2, copies_ms: 31.4, copies_mb: 60.3, copyback_ms: 23.5, gpu_ms: 4.0
     },
     {
       date: "2026-12-05", name: "Darner — no ReBAR", label: "ReBAR off",
+      max_fps: 18.7,
       fps: 14.4, median_ms: 69.3, p90_ms: 85.2, p99_ms: 176.1,
       draws: 7126, prep_ms: 45.7, copies_ms: 16.8, copies_mb: 53.3, copyback_ms: 14.6, gpu_ms: 1.1
     },
     {
       date: "2026-12-05", name: "Darner — ReBAR", label: "ReBAR on",
+      max_fps: 18.9,
       fps: 16.2, median_ms: 61.9, p90_ms: 70.8, p99_ms: 104.5,
       draws: 7290, prep_ms: 26.8, copies_ms: 10.9, copies_mb: 38.4, copyback_ms: 9.0, gpu_ms: 7.9
     },
     {
       date: "2026-12-06", name: "Darner — 720p scene", label: "720p",
+      max_fps: 18.0,
       fps: 14.3, median_ms: 70.0, p90_ms: 84.3, p99_ms: 112.7,
       draws: 7193, prep_ms: 33.0, copies_ms: 6.7, copies_mb: 43.4, copyback_ms: 9.6, gpu_ms: 9.7
     },
     {
       date: "2026-12-07", name: "larp eval", label: "larp eval",
+      max_fps: 21.1,
       fps: 17.1, median_ms: 58.3, p90_ms: 69.3, p99_ms: 83.2,
       draws: 7223, prep_ms: 7.2, copies_ms: 0.1, copies_mb: 0.3, copyback_ms: 0.1, gpu_ms: 1.3
     },
     {
       date: "2026-12-08", name: "larp promoted", label: "shipped",
+      max_fps: 18.6,
       fps: 16.8, median_ms: 59.4, p90_ms: 65.0, p99_ms: 79.9,
       draws: 6995, prep_ms: 8.6, copies_ms: 0.1, copies_mb: 0.3, copyback_ms: 0.1, gpu_ms: 1.3
     }
@@ -45,5 +51,7 @@ window.ZEEX_PERF = {
     { date: "2026-12-08", change: "Promotion cleaned (no skip list, fullscreen, GPU profile)", effect: "Holds at 59.4 ms; missing textures gone with the skip list" }
   ],
 
-  sceneChangedAfter: 2
+  sceneChangedAfter: 2,
+
+  peakNote: "Peak is estimated from the p90 spread; 1% low = 1000 / p99."
 };

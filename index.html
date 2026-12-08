@@ -95,57 +95,25 @@
         </p>
       </div>
 
-      <div class="window" aria-hidden="true">
-        <div class="window-titlebar">
-          <span class="title-spark spark"></span>
-          <span class="title-text">ZEEX — VI LAUNCHER</span>
-          <span class="window-dots"><i></i><i></i><i></i></span>
+<img class="hero-shot" src="assets/launcher.png" alt="ZeeX Launcher window: Auto update on, Developer mode on, launcher 1.0.9 and the game folder.">
+    </div>
+  </section>
+
+  <section id="performance">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Performance</h2>
+        <p>Frame rate across engine builds on the reference rig, newest last.</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <span class="card-title">FPS · fixed route · 2 laps</span>
+          <span class="chart-note">medians from 5 s frame lines</span>
         </div>
-        <div class="window-body">
-          <div class="window-side">
-            <div class="window-brand">
-              <span class="monogram">ZX</span>
-              <span><b>ZeeX</b><span>VI Launcher</span></span>
-            </div>
-            <div class="window-nav">
-              <div class="active">General</div>
-              <div>Advanced</div>
-            </div>
-          </div>
-          <div class="window-main">
-            <div class="window-heading">
-              <h4>General</h4>
-              <span class="window-folder">C:\Games\victory</span>
-            </div>
-            <div class="window-label">Console mode</div>
-            <div class="console-grid">
-              <div class="console-card">
-                <b>Series S</b>
-                <span>1080p picture, faster detail</span>
-              </div>
-              <div class="console-card selected">
-                <b>Series X</b>
-                <span>1440p picture, stock level of detail</span>
-              </div>
-            </div>
-            <div class="mock-row">
-              <span class="label">DLSS<span class="note">Draws below output and scales up</span></span>
-              <span class="mock-select">quality</span>
-            </div>
-            <div class="mock-row">
-              <span class="label">Frame generation<span class="note">FSR 3 on any card</span></span>
-              <span class="mock-select">off</span>
-            </div>
-            <div class="mock-row">
-              <span class="label">Frame rate cap<span class="note">The rate the title aims for</span></span>
-              <span class="mock-select">60</span>
-            </div>
-          </div>
-        </div>
-        <div class="window-foot">
-          <span class="spark status-dot"></span>
-          <span>Ready.</span>
-          <span class="btn primary">Save and play</span>
+        <div class="chart" id="fpsChart"></div>
+        <div class="chart-foot">
+          <span>Scene 360p → 720p on 6 Dec · peak estimated, 1% low = 1000 / p99</span>
+          <a href="performance.html">All measurements →</a>
         </div>
       </div>
     </div>
@@ -195,26 +163,6 @@
           <h3>Quiet, one check per start</h3>
           <p>If a newer build exists it downloads beside the game and installs on the next play, keeping the previous one as <code>ZX.exe.bak</code>.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="performance">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Performance</h2>
-        <p>Frame rate across engine builds on the reference rig, newest last.</p>
-      </div>
-      <div class="card chart-card">
-        <div class="chart-head">
-          <span class="card-title">FPS · fixed route · 2 laps</span>
-          <span class="chart-note">medians from 5 s frame lines</span>
-        </div>
-        <div class="chart" id="fpsChart"></div>
-        <div class="chart-foot">
-          <span>The scene grew 360p → 720p on 6 Dec</span>
-          <a href="performance.html">All measurements →</a>
-        </div>
       </div>
     </div>
   </section>

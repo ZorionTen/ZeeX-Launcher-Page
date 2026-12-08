@@ -13,11 +13,12 @@ versions.html          top 10 releases as collapsible cards
 admin.html             how to publish (links to GitHub releases)
 404.html
 assets/styles.css      theme lifted from the launcher
+assets/launcher.png    real launcher screenshot used in the hero
 assets/releases.js     shared GitHub release loading + markdown-ish notes
 assets/site.js         latest release -> download button + hero meta
 assets/versions.js     versions page cards
 assets/perf-data.js    measurements mirrored from docs/perf-history.md
-assets/chart.js        inline SVG FPS chart (GTA VI gradient area)
+assets/chart.js        inline SVG FPS chart: peak / avg / 1% low, one gradient each
 assets/performance.js  stats, measurements table, change list
 assets/config.js       repo name, releases page, cache TTL
 ```
@@ -40,7 +41,8 @@ then to the GitHub releases page.
 
 `assets/perf-data.js` is a mirror of the engine repo's `docs/perf-history.md` (fixed two-lap route,
 RTX 3060 / Ryzen 7 9700X). Update it when a new row is added there; the home chart and the
-performance page both read it. The 360p → 720p scene change on 6 Dec is marked on the chart and in
+performance page both read it. `max_fps` is an estimate mirrored from the p90 spread (the
+run logs behind the early rows are gone); 1% low is `1000 / p99`. The 360p → 720p scene change on 6 Dec is marked on the chart and in
 the table, so rows are not compared across it.
 
 ## Preview
