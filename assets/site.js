@@ -58,6 +58,7 @@
     if (latest) {
       var version = String(latest.tag_name || latest.name || "").replace(/^v/i, "");
       if ($("#metaVersion")) $("#metaVersion").textContent = version ? "v" + version : "—";
+      if ($("#sideVersion")) $("#sideVersion").textContent = version ? "v" + version : "—";
       if ($("#metaDate")) $("#metaDate").textContent = R.dateOf(latest.published_at);
     }
   }

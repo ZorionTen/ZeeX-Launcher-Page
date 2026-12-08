@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance — ZeeX</title>
+  <meta name="description" content="Frame rate, frame time and copy cost across ZeeX engine builds, measured on a fixed two-lap route.">
+  <meta name="theme-color" content="#04080d">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">
+      <span class="monogram" aria-hidden="true">ZX</span>
+      <span>
+        <span class="brand-name">ZeeX</span>
+        <span class="brand-sub">VI Launcher</span>
+      </span>
+    </a>
+    <a class="btn outline compact side-cta" data-download data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
+    <nav class="side-nav" aria-label="Site">
+      <a class="side-link" href="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5"/><path d="M4 7v6h8V7"/></svg>
+        Home
+      </a>
+      <a class="side-link active" href="performance.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V3"/><path d="M3 13h10"/><path d="M5.5 10.5 8 7.5l2 2L13 5"/></svg>
+        Performance
+      </a>
+      <a class="side-link" href="versions.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5 8 9 2 5.5z"/><path d="M2 8.5 8 12l6-3.5"/></svg>
+        Versions
+      </a>
+      <a class="side-link optional" href="index.html#features">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg>
+        Features
+      </a>
+      <a class="side-link optional" href="index.html#install">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7"/><path d="M5 6.5 8 9.5l3-3"/><path d="M3 13h10"/></svg>
+        Install
+      </a>
+    </nav>
+    <div class="side-foot">
+      <a class="btn primary compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download installer</a>
+      <span class="side-version" id="sideVersion">—</span>
+    </div>
+  </aside>
+
+<main class="main">
+
+  <section class="wrap" style="border-top:none;padding:58px 0 30px">
+    <span class="eyebrow"><span class="spark" aria-hidden="true"></span> Performance</span>
+    <h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:12px">The frame rate, build by build.</h1>
+    <p class="lede" style="margin-bottom:0">
+      Every measurement that mattered, from the old victory tree to the shipped larp build.
+      Same rig, same route, same two laps.
+    </p>
+  </section>
+
+  <section class="wrap" style="border-top:none;padding:0 0 36px">
+    <div class="stats">
+      <div class="stat"><b id="statFps">—</b><span id="statFpsNote">frame rate</span><em>FPS</em></div>
+      <div class="stat"><b id="statFrame">—</b><span id="statFrameNote">median</span><em>Frame time</em></div>
+      <div class="stat"><b id="statCopies">—</b><span id="statCopiesNote">copies</span><em>Copy cost</em></div>
+      <div class="stat"><b id="statP99">—</b><span id="statP99Note">p99</span><em>1% slowest</em></div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-head">
+        <span class="card-title">FPS · fixed route · 2 laps</span>
+        <span class="chart-note">medians from 5 s frame lines</span>
+      </div>
+      <div class="chart" id="fpsChartBig"></div>
+      <div class="chart-foot">
+        <span id="perfScene">Scene 360p → 720p on 6 Dec</span>
+        <a href="versions.html">Builds →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="border-top:none;padding:0 0 36px">
+    <div class="section-head">
+      <h2>Measurements</h2>
+      <p>One row per measurement that matters, newest last. Rows after 6 Dec use the 720p scene.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="perf">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Build</th>
+            <th class="num">FPS</th>
+            <th class="num">Median ms</th>
+            <th class="num">p90 ms</th>
+            <th class="num">p99 ms</th>
+            <th class="num">Copies ms</th>
+            <th class="num">Draws</th>
+          </tr>
+        </thead>
+        <tbody id="perfRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" style="border-top:none;padding:0 0 46px">
+    <div class="section-head">
+      <h2>What changed</h2>
+      <p>Each step, and what it bought on the route.</p>
+    </div>
+    <div class="changes" id="changeList"></div>
+    <p class="method" style="margin-top:20px">
+      Source: <span id="perfSource">docs/perf-history.md</span><br>
+      Rig: <span id="perfRig"></span><br>
+      Method: <span id="perfMethod"></span>
+    </p>
+  </section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> ZorionTen · ZeeX is an unofficial launcher.</span>
+    <span class="footer-links">
+      <a href="https://github.com/ZorionTen/ZeeX-Launcher">Source</a>
+      <a href="admin.html">Admin</a>
+    </span>
+  </div>
+</footer>
+</main>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/releases.js"></script>
+<script src="assets/perf-data.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/performance.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -7,7 +7,8 @@ no backend, no build step, no helper.
 Live: https://zeex.surge.sh · publish: https://github.com/ZorionTen/ZeeX-Launcher/releases
 
 ```
-index.html             product page: download, features, install, changelog teaser
+index.html             home: download, features, FPS chart, install, changelog teaser
+performance.html       full measurements, stats, change list, bigger chart
 versions.html          top 10 releases as collapsible cards
 admin.html             how to publish (links to GitHub releases)
 404.html
@@ -15,6 +16,9 @@ assets/styles.css      theme lifted from the launcher
 assets/releases.js     shared GitHub release loading + markdown-ish notes
 assets/site.js         latest release -> download button + hero meta
 assets/versions.js     versions page cards
+assets/perf-data.js    measurements mirrored from docs/perf-history.md
+assets/chart.js        inline SVG FPS chart (GTA VI gradient area)
+assets/performance.js  stats, measurements table, change list
 assets/config.js       repo name, releases page, cache TTL
 ```
 
@@ -31,6 +35,13 @@ non-draft release, and exposes both builds: installer (`*Setup*.exe`) and portab
 The list is cached in `sessionStorage` for ten minutes. Unauthenticated API calls are limited to 60/hour per visitor IP; the cache keeps
 normal browsing under that. If the API is unavailable, the page falls back to the last cached list,
 then to the GitHub releases page.
+
+## Performance data
+
+`assets/perf-data.js` is a mirror of the engine repo's `docs/perf-history.md` (fixed two-lap route,
+RTX 3060 / Ryzen 7 9700X). Update it when a new row is added there; the home chart and the
+performance page both read it. The 360p → 720p scene change on 6 Dec is marked on the chart and in
+the table, so rows are not compared across it.
 
 ## Preview
 

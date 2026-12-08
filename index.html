@@ -9,29 +9,51 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta property="og:title" content="ZeeX — VI Launcher">
-  <meta property="og:description" content="The pre-flight settings panel for the game. Portable, no installer.">
+  <meta property="og:description" content="The pre-flight settings panel for the game. Installer or portable build.">
   <meta property="og:image" content="assets/icon.png">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#top">
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">
       <span class="monogram" aria-hidden="true">ZX</span>
       <span>
         <span class="brand-name">ZeeX</span>
         <span class="brand-sub">VI Launcher</span>
       </span>
     </a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a href="versions.html">Versions</a>
-      <a class="btn outline compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
+    <a class="btn outline compact side-cta" data-download data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
+    <nav class="side-nav" aria-label="Site">
+      <a class="side-link active" href="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5"/><path d="M4 7v6h8V7"/></svg>
+        Home
+      </a>
+      <a class="side-link" href="performance.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V3"/><path d="M3 13h10"/><path d="M5.5 10.5 8 7.5l2 2L13 5"/></svg>
+        Performance
+      </a>
+      <a class="side-link" href="versions.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5 8 9 2 5.5z"/><path d="M2 8.5 8 12l6-3.5"/></svg>
+        Versions
+      </a>
+      <a class="side-link optional" href="index.html#features">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg>
+        Features
+      </a>
+      <a class="side-link optional" href="index.html#install">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7"/><path d="M5 6.5 8 9.5l3-3"/><path d="M3 13h10"/></svg>
+        Install
+      </a>
     </nav>
-  </div>
-</header>
+    <div class="side-foot">
+      <a class="btn primary compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download installer</a>
+      <span class="side-version" id="sideVersion">—</span>
+    </div>
+  </aside>
+
+<main class="main" id="top">
 
 <main id="top">
 
@@ -88,7 +110,6 @@
             <div class="window-nav">
               <div class="active">General</div>
               <div>Advanced</div>
-              <div style="margin-top:auto;color:#4e677a">v1.0.0</div>
             </div>
           </div>
           <div class="window-main">
@@ -178,11 +199,31 @@
     </div>
   </section>
 
+  <section id="performance">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Performance</h2>
+        <p>Frame rate across engine builds on the reference rig, newest last.</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <span class="card-title">FPS · fixed route · 2 laps</span>
+          <span class="chart-note">medians from 5 s frame lines</span>
+        </div>
+        <div class="chart" id="fpsChart"></div>
+        <div class="chart-foot">
+          <span>The scene grew 360p → 720p on 6 Dec</span>
+          <a href="performance.html">All measurements →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="install">
     <div class="wrap">
       <div class="section-head">
         <h2>Run it</h2>
-        <p>It is a portable executable. Windows may show a SmartScreen prompt for an unsigned build — that is expected.</p>
+        <p>Installer or portable — both run per user. Windows may show a SmartScreen prompt for an unsigned build; that is expected.</p>
       </div>
 
       <div class="grid cols-2" style="align-items:start">
@@ -215,7 +256,7 @@
 
         <div class="specs">
           <div><dt>Platform</dt><dd>Windows 10 / 11, 64-bit</dd></div>
-          <div><dt>Format</dt><dd>Portable executable — no installer</dd></div>
+          <div><dt>Format</dt><dd>Installer or portable executable</dd></div>
           <div><dt>Shipping</dt><dd>Installer + portable <code>.exe</code></dd></div>
           <div><dt>Writes</dt><dd><code>%LOCALAPPDATA%\victory\</code></dd></div>
           <div><dt>Settings file</dt><dd><code>victory-settings.txt</code>, same as the F1 menu</dd></div>
@@ -246,8 +287,6 @@
       </div>
     </div>
   </section>
-</main>
-
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>© <span id="year">2026</span> ZorionTen · ZeeX is an unofficial launcher.</span>
@@ -257,9 +296,13 @@
     </span>
   </div>
 </footer>
+</main>
+</div>
 
 <script src="assets/config.js"></script>
 <script src="assets/releases.js"></script>
+<script src="assets/perf-data.js"></script>
+<script src="assets/chart.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

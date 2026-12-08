@@ -11,8 +11,8 @@
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
+<div class="app">
+  <aside class="sidebar">
     <a class="brand" href="index.html">
       <span class="monogram" aria-hidden="true">ZX</span>
       <span>
@@ -20,14 +20,36 @@
         <span class="brand-sub">VI Launcher</span>
       </span>
     </a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="index.html#features">Features</a>
-      <a href="index.html#install">Install</a>
-      <a class="current" href="versions.html" aria-current="page">Versions</a>
-      <a class="btn outline compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
+    <a class="btn outline compact side-cta" data-download data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download</a>
+    <nav class="side-nav" aria-label="Site">
+      <a class="side-link" href="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5"/><path d="M4 7v6h8V7"/></svg>
+        Home
+      </a>
+      <a class="side-link" href="performance.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V3"/><path d="M3 13h10"/><path d="M5.5 10.5 8 7.5l2 2L13 5"/></svg>
+        Performance
+      </a>
+      <a class="side-link active" href="versions.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5 8 9 2 5.5z"/><path d="M2 8.5 8 12l6-3.5"/></svg>
+        Versions
+      </a>
+      <a class="side-link optional" href="index.html#features">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg>
+        Features
+      </a>
+      <a class="side-link optional" href="index.html#install">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7"/><path d="M5 6.5 8 9.5l3-3"/><path d="M3 13h10"/></svg>
+        Install
+      </a>
     </nav>
-  </div>
-</header>
+    <div class="side-foot">
+      <a class="btn primary compact" data-download data-kind="installer" data-compact href="https://github.com/ZorionTen/ZeeX-Launcher/releases/latest">Download installer</a>
+      <span class="side-version" id="sideVersion">—</span>
+    </div>
+  </aside>
+
+<main class="main">
 
 <main>
 
@@ -49,8 +71,6 @@
     </div>
   </section>
 
-</main>
-
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>© <span id="year">2026</span> ZorionTen · ZeeX is an unofficial launcher.</span>
@@ -60,6 +80,8 @@
     </span>
   </div>
 </footer>
+</main>
+</div>
 
 <script src="assets/config.js"></script>
 <script src="assets/releases.js"></script>
